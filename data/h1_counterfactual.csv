@@ -1,0 +1,5 @@
+method,seconds,stdev,vs_intrinsic
+"intrinsic-safety-check (set inclusion, marginal)",4.147e-07,4.2e-09,1x
+next-state property derivation (shared with reasoning),1.640e-03,8.5e-06,3956x
+full reasoning cycle (measured),1.553e-01,2.8e-02,374503x
+"online model checking per cycle (nuXmv, Sec. 5.3)",2.200e-01,-,530518x

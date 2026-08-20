@@ -24,9 +24,12 @@ the end-to-end CTL verification reported in the evaluation section.
 | Paper item | What it shows | Reproduce with | Output |
 |---|---|---|---|
 | **Table 3** (runtime active safety) | safety check is ~µs vs. a ~0.2 s reasoning cycle | `python3 experiments/h1_timings.py` | `data/h1_timings.csv` |
-| **§ End-to-End Verification** (CTL + IC3) | `AG(safety)`, `AG(no-error→EF final)`, IC3 invariant all hold | `python3 experiments/ctl_results.py` | `data/ctl_results.txt` |
+| **Table 4** (counterfactual) | same safety guarantee costs ≈5×10⁵× more via online model checking | `python3 experiments/h1_timings.py` | `data/h1_counterfactual.csv` |
+| **§ End-to-End Verification** (CTL + IC3 + coordination) | `AG(safety)`, `AG(no-error→EF final)`, IC3 invariant, dock **mutual exclusion**, delivery reachability all hold | `python3 experiments/ctl_results.py` | `data/ctl_results.txt` |
+| **§ Cross-implementation agreement** | interpreter and model generator derive identical properties on 2,010 belief bases | `python3 experiments/differential_test.py` | (console; exit 0 = all agree) |
 | **Fig. 4a** (semantic state saturation) | distinct states saturate at 32 / 109 / 259 (1/2/3 agents) | `python3 experiments/h2_saturation.py` | `data/h2_states.csv` |
 | **Fig. 4b** (model generation cost) | state-merged cost bounded; history-distinct grows with execution length | `python3 experiments/h2_saturation.py` | `data/h2_costs.csv` |
+| **Table 5** (second case study) | independent-robots family; 2^(N+1) states, generality of the approach | `python3 experiments/h2_second_case.py` | `data/h2_multiagent.csv` |
 | Figures 4a/4b (the PNGs) | plots of the two CSVs | `python3 figures/make_figures.py` | `figures/state.png`, `figures/execution.png` |
 
 The CSV/PNG files checked in under `data/` and `figures/` are the exact outputs
@@ -57,9 +60,11 @@ vgoal-jaamas-artifact/
 │   ├── New_01.py, AMR_Spec2.py, THREE_AGENT_STORY_NOTES.md
 │   └── traces/              #   pre-recorded sensor traces (STORY_*.txt, MG_*.txt)
 ├── experiments/
-│   ├── h1_timings.py        # → data/h1_timings.csv   (Table 3)
+│   ├── h1_timings.py        # → data/h1_timings.csv, data/h1_counterfactual.csv (Tables 3, 4)
 │   ├── h2_saturation.py     # → data/h2_states.csv, data/h2_costs.csv   (Fig. 4)
-│   └── ctl_results.py       # → data/ctl_results.txt  (End-to-End Verification)
+│   ├── h2_second_case.py    # → data/h2_multiagent.csv  (Table 5, generality)
+│   ├── ctl_results.py       # → data/ctl_results.txt  (End-to-End Verification + coordination)
+│   └── differential_test.py # interpreter vs generator agree on the semantic core (2,010 cases)
 ├── figures/
 │   ├── make_figures.py      # CSV → state.png / execution.png
 │   ├── state.png, execution.png
@@ -119,10 +124,13 @@ python3 experiments/ctl_results.py      # CTL + IC3 -> data/ctl_results.txt   (n
 
 Expected headline numbers (state counts are exact; timings are machine-dependent):
 
-* **Table 3** — per safety check ≈ `4×10⁻⁷ s`; per reasoning cycle ≈ `0.18–0.26 s`.
+* **Table 3** — per safety check ≈ `4×10⁻⁷ s`; per reasoning cycle ≈ `0.15–0.26 s`.
+* **Table 4** — the same safety guarantee via online model checking costs ≈ `5×10⁵×` more than the intrinsic check.
+* **Differential test** — 2,010 / 2,010 belief bases give identical derivations across the two implementations.
 * **Fig. 4a** — distinct semantic states saturate at **32 / 109 / 259** for 1 / 2 / 3 agents.
 * **Fig. 4b** — state-merged generation cost levels off after saturation; history-distinct grows with the number of goals.
-* **CTL** — safety `AG(crashed ∨ all-safe)`, no-deadlock `AG(¬error → EF final)`, and the IC3 safety invariant all evaluate to **true**.
+* **Table 5** — independent-robots family scales as `2^(N+1)` (8 agents → 512 states in < 0.1 s).
+* **CTL** — safety, no-deadlock, IC3 invariant, dock **mutual exclusion**, and delivery reachability all evaluate to **true**.
 
 ---
 

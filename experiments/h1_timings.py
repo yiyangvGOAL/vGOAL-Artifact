@@ -24,6 +24,7 @@ import builtins
 import csv
 import io
 import os
+import statistics
 import sys
 import time
 
@@ -35,25 +36,37 @@ sys.path.insert(0, INTERP)
 
 import Interpreter as DG            # noqa: E402  (offline interpreter; safe to import)
 
+# Reference cost of enforcing the same safety property by *online model checking*
+# each cycle (rebuild + check the induced model with nuXmv); see experiments/
+# ctl_results.py / Section 5.3. Used only for the counterfactual comparison.
+ONLINE_MC_SECONDS = 0.22
+
 ROWS = []
 CUR = {"safety_time": 0.0, "safety_calls": 0}
-SAMPLE = {}
+SAMPLE = {}                                            # representative args for microbenchmarks
 STATE = {"scenario": "error-free", "choice": "1"}      # current run, read by the patches
 
 _orig_sc = DG.safety_checking
 _orig_dm = DG.DM_generation
+_orig_spg = DG.state_property_generation
 
 SCENARIOS = [("1", "error-free"), ("2", "non-fatal"), ("3", "fatal")]
 
 
 def timed_safety_checking(atoms_rep, safety):
-    if "args" not in SAMPLE:
-        SAMPLE["args"] = (atoms_rep, safety)
+    if "sc" not in SAMPLE:
+        SAMPLE["sc"] = (atoms_rep, safety)
     t = time.perf_counter()
     r = _orig_sc(atoms_rep, safety)
     CUR["safety_time"] += time.perf_counter() - t
     CUR["safety_calls"] += 1
     return r
+
+
+def capturing_spg(belief_base, knowledge_base, domain, constants):
+    if "spg" not in SAMPLE:
+        SAMPLE["spg"] = (belief_base, knowledge_base, domain, constants)
+    return _orig_spg(belief_base, knowledge_base, domain, constants)
 
 
 def timed_dm(*a, **k):
@@ -77,14 +90,16 @@ def timed_dm(*a, **k):
     return res
 
 
-def microbenchmark_safety(n=100000):
-    if "args" not in SAMPLE:
-        return None
-    atoms_rep, safety = SAMPLE["args"]
-    t = time.perf_counter()
-    for _ in range(n):
-        _orig_sc(atoms_rep, safety)
-    return (time.perf_counter() - t) / n
+def microbenchmark(fn, args, n=100000, reps=5):
+    """Return (mean, stdev) of the per-call time of fn(*args), averaged over
+    `reps` batches of `n` calls each (mean±std across batches)."""
+    batch = []
+    for _ in range(reps):
+        t = time.perf_counter()
+        for _ in range(n):
+            fn(*args)
+        batch.append((time.perf_counter() - t) / n)
+    return statistics.mean(batch), (statistics.stdev(batch) if reps > 1 else 0.0)
 
 
 def main():
@@ -93,6 +108,7 @@ def main():
     # install instrumentation + input/stdout patches, then drive the story
     DG.safety_checking = timed_safety_checking
     DG.DM_generation = timed_dm
+    DG.state_property_generation = capturing_spg
     builtins.input = lambda *a, **k: STATE["choice"]
     real_stdout = sys.stdout
     cwd = os.getcwd()
@@ -108,16 +124,44 @@ def main():
     finally:
         sys.stdout = real_stdout
         os.chdir(cwd)
+        DG.safety_checking = _orig_sc
+        DG.DM_generation = _orig_dm
+        DG.state_property_generation = _orig_spg
 
-    per_check = microbenchmark_safety()
-    DG.safety_checking = _orig_sc
-    DG.DM_generation = _orig_dm
+    # --- microbenchmarks: marginal safety test vs the property derivation it reuses ---
+    sc_mean, sc_std = microbenchmark(_orig_sc, SAMPLE["sc"])
+    spg_mean, spg_std = microbenchmark(_orig_spg, SAMPLE["spg"], n=2000, reps=5)
 
+    # --- per-cycle CSV ---
     with open(os.path.join(ROOT, "data", "h1_timings.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["scenario", "cycle", "active_agents", "decisions",
                                           "safety_time_s", "safety_calls", "decision_time_s"])
         w.writeheader(); w.writerows(ROWS)
 
+    cyc = [float(r["decision_time_s"]) for r in ROWS]
+    cyc_mean, cyc_std = statistics.mean(cyc), statistics.pstdev(cyc)
+
+    # --- counterfactual comparison: how expensive is the SAME safety guarantee
+    #     without vGOAL's intrinsic, semantics-shared enforcement? ---
+    cf_rows = [
+        {"method": "intrinsic-safety-check (set inclusion, marginal)",
+         "seconds": f"{sc_mean:.3e}", "stdev": f"{sc_std:.1e}",
+         "vs_intrinsic": "1x"},
+        {"method": "next-state property derivation (shared with reasoning)",
+         "seconds": f"{spg_mean:.3e}", "stdev": f"{spg_std:.1e}",
+         "vs_intrinsic": f"{spg_mean/sc_mean:.0f}x"},
+        {"method": "full reasoning cycle (measured)",
+         "seconds": f"{cyc_mean:.3e}", "stdev": f"{cyc_std:.1e}",
+         "vs_intrinsic": f"{cyc_mean/sc_mean:.0f}x"},
+        {"method": "online model checking per cycle (nuXmv, Sec. 5.3)",
+         "seconds": f"{ONLINE_MC_SECONDS:.3e}", "stdev": "-",
+         "vs_intrinsic": f"{ONLINE_MC_SECONDS/sc_mean:.0f}x"},
+    ]
+    with open(os.path.join(ROOT, "data", "h1_counterfactual.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["method", "seconds", "stdev", "vs_intrinsic"])
+        w.writeheader(); w.writerows(cf_rows)
+
+    # --- console summary ---
     print(f"{'scenario':12s} {'cycles':>6s} {'mean active':>11s} {'mean dec':>9s} "
           f"{'mean safety(s)':>15s} {'mean decision(s)':>17s}")
     for _, scen in SCENARIOS:
@@ -129,9 +173,13 @@ def main():
         ms = sum(float(r["safety_time_s"]) for r in rs) / len(rs)
         mt = sum(float(r["decision_time_s"]) for r in rs) / len(rs)
         print(f"{scen:12s} {len(rs):6d} {ma:11.2f} {md:9.2f} {ms:15.3e} {mt:17.4f}")
-    if per_check is not None:
-        print(f"\nIsolated safety_checking cost (mean of 100000 calls): {per_check:.3e} s per check")
-    print("wrote data/h1_timings.csv")
+
+    print(f"\nCounterfactual (cost of the SAME safety guarantee), mean +/- std:")
+    print(f"  intrinsic safety check      : {sc_mean:.3e} +/- {sc_std:.1e} s   (1x)")
+    print(f"  next-state derivation (reused): {spg_mean:.3e} +/- {spg_std:.1e} s   ({spg_mean/sc_mean:.0f}x)")
+    print(f"  full reasoning cycle          : {cyc_mean:.3e} +/- {cyc_std:.1e} s   ({cyc_mean/sc_mean:.0f}x)")
+    print(f"  online model checking / cycle : {ONLINE_MC_SECONDS:.3e} s          ({ONLINE_MC_SECONDS/sc_mean:.0f}x)")
+    print("wrote data/h1_timings.csv and data/h1_counterfactual.csv")
 
 
 if __name__ == "__main__":

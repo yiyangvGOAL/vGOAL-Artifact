@@ -33,4 +33,39 @@
 -- no proof or counterexample found with bound 5
 -- invariant (((((((((((((((((((p21 | p22) | p27) | p28) | p30) | p37) | p63) | p64) | p69) | p70) | p72) | p79) | p109) | p110) | p115) | p116) | p118) | p125) | FALSE) | ((((((p17 & p19) & TRUE) | p22) & (((p59 & p61) & TRUE) | p64)) & (((p105 & p107) & TRUE) | p110)) & TRUE))  is true
 
-Wall-clock time for CTL + IC3 model checking: 0.219 s
+Wall-clock time for CTL + IC3 model checking: 0.217 s
+
+# Additional multi-agent / coordination properties:
+#   mutual exclusion at the shared destination dock (coordination via communication)
+#     AG !((p33 & p75) | (p33 & p121) | (p75 & p121))
+#   reachability: a delivery can still be completed
+#     EF p36
+
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 18:33:21 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG !(((p33 & p75) | (p33 & p121)) | (p75 & p121))  is true
+-- specification EF p36  is true
