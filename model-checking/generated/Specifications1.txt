@@ -1,0 +1,511 @@
+The states are:
+0: I
+1: S1
+2: S2
+3: S3
+4: S4
+5: S5
+6: S6
+7: S7
+8: S8
+9: S9
+10: S10
+11: S11
+12: S12
+13: S13
+14: S14
+15: S15
+16: S16
+17: S17
+18: S18
+19: S19
+20: S20
+21: S21
+22: S22
+23: S23
+24: S24
+25: S25
+26: S26
+27: S27
+28: S28
+29: S29
+30: S30
+31: S31
+32: S32
+33: S33
+34: S34
+35: S35
+36: S36
+37: S37
+38: S38
+39: S39
+40: S40
+41: S41
+42: S42
+43: S43
+44: S44
+45: S45
+46: S46
+47: S47
+48: S48
+49: S49
+50: S50
+51: S51
+52: S52
+53: S53
+54: S54
+55: S55
+56: S56
+57: S57
+58: S58
+59: S59
+60: S60
+61: S61
+62: S62
+63: S63
+64: S64
+65: S65
+66: S66
+67: S67
+68: S68
+69: S69
+70: S70
+71: S71
+72: S72
+73: S73
+74: S74
+75: S75
+76: S76
+77: S77
+78: S78
+79: S79
+80: S80
+81: S81
+82: S82
+83: S83
+84: S84
+85: S85
+86: S86
+87: S87
+88: S88
+89: S89
+90: S90
+91: S91
+92: S92
+93: S93
+94: S94
+95: S95
+96: S96
+97: S97
+98: S98
+99: S99
+100: S100
+101: S101
+102: S102
+103: S103
+104: S104
+105: S105
+106: S106
+107: S107
+108: S108
+109: S109
+110: S110
+111: S111
+112: S112
+113: S113
+114: S114
+115: S115
+116: S116
+117: S117
+118: S118
+119: S119
+120: S120
+121: S121
+122: S122
+123: S123
+124: S124
+125: S125
+126: S126
+127: S127
+128: S128
+129: S129
+130: S130
+131: S131
+132: S132
+133: S133
+134: S134
+135: S135
+136: S136
+137: S137
+138: S138
+139: S139
+140: S140
+141: S141
+142: S142
+143: S143
+144: S144
+145: S145
+146: S146
+147: S147
+148: S148
+149: S149
+150: S150
+151: S151
+152: S152
+153: S153
+154: S154
+155: S155
+156: S156
+157: S157
+158: S158
+159: S159
+160: S160
+161: S161
+162: S162
+163: S163
+164: S164
+165: S165
+166: S166
+167: S167
+168: S168
+169: S169
+170: S170
+171: S171
+172: S172
+173: S173
+174: S174
+175: S175
+176: S176
+177: S177
+178: S178
+179: S179
+180: S180
+181: S181
+182: S182
+183: S183
+184: S184
+185: S185
+186: S186
+187: S187
+188: S188
+189: S189
+190: S190
+191: S191
+192: S192
+193: S193
+194: S194
+195: S195
+196: S196
+197: S197
+198: S198
+199: S199
+200: S200
+201: S201
+202: S202
+203: S203
+204: S204
+205: S205
+206: S206
+207: S207
+208: S208
+209: S209
+210: S210
+211: S211
+212: S212
+213: S213
+214: S214
+215: S215
+216: S216
+217: S217
+218: S218
+219: S219
+220: S220
+221: S221
+222: S222
+223: S223
+224: S224
+225: S225
+226: S226
+227: S227
+228: S228
+229: S229
+230: S230
+231: S231
+232: S232
+233: S233
+234: S234
+235: S235
+236: S236
+237: S237
+238: S238
+239: S239
+240: S240
+241: S241
+242: S242
+243: S243
+244: S244
+245: S245
+246: S246
+247: S247
+248: S248
+249: S249
+250: S250
+251: S251
+252: S252
+253: S253
+254: S254
+255: S255
+256: S256
+257: S257
+258: S258
+The actions are:
+action1: Agent1: ('send!', ['Resource'], 'idle(0)')
+action2: Agent1: ('send!', ['Resource'], 'idle(1)')
+action3: Agent1: ('send!', ['Resource'], 'idle(_)')
+action4: Agent1: ('send:', ['Resource'], 'idle(0)')
+action5: Agent1: charging_fail(3)
+action6: Agent1: charging_succ(3)
+action7: Agent1: dropoff_fail(0)
+action8: Agent1: dropoff_succ(0)
+action9: Agent1: move1_fail(0,3)
+action10: Agent1: move1_fail(0,4)
+action11: Agent1: move1_fail(1,0)
+action12: Agent1: move1_fail(3,1)
+action13: Agent1: move1_fail(4,1)
+action14: Agent1: move1_fail2(0,3)
+action15: Agent1: move1_fail2(0,4)
+action16: Agent1: move1_fail2(1,0)
+action17: Agent1: move1_fail2(3,1)
+action18: Agent1: move1_fail2(4,1)
+action19: Agent1: move1_succ(0,3)
+action20: Agent1: move1_succ(0,4)
+action21: Agent1: move1_succ(1,0)
+action22: Agent1: move1_succ(3,1)
+action23: Agent1: move1_succ(4,1)
+action24: Agent1: pickup_fail
+action25: Agent1: pickup_succ
+action26: Agent2: ('send!', ['Resource'], 'idle(0)')
+action27: Agent2: ('send!', ['Resource'], 'idle(2)')
+action28: Agent2: ('send!', ['Resource'], 'idle(_)')
+action29: Agent2: ('send:', ['Resource'], 'idle(0)')
+action30: Agent2: charging_fail(4)
+action31: Agent2: charging_succ(4)
+action32: Agent2: dropoff_fail(0)
+action33: Agent2: dropoff_succ(0)
+action34: Agent2: move1_fail(0,3)
+action35: Agent2: move1_fail(0,5)
+action36: Agent2: move1_fail(2,0)
+action37: Agent2: move1_fail(3,2)
+action38: Agent2: move1_fail(4,2)
+action39: Agent2: move1_fail(5,2)
+action40: Agent2: move1_fail2(0,3)
+action41: Agent2: move1_fail2(0,5)
+action42: Agent2: move1_fail2(2,0)
+action43: Agent2: move1_fail2(3,2)
+action44: Agent2: move1_fail2(4,2)
+action45: Agent2: move1_fail2(5,2)
+action46: Agent2: move1_succ(0,3)
+action47: Agent2: move1_succ(0,5)
+action48: Agent2: move1_succ(2,0)
+action49: Agent2: move1_succ(3,2)
+action50: Agent2: move1_succ(4,2)
+action51: Agent2: move1_succ(5,2)
+action52: Agent2: pickup_fail
+action53: Agent2: pickup_succ
+action54: Agent3: ('send!', ['Resource'], 'idle(0)')
+action55: Agent3: ('send!', ['Resource'], 'idle(2)')
+action56: Agent3: ('send!', ['Resource'], 'idle(_)')
+action57: Agent3: ('send:', ['Resource'], 'idle(0)')
+action58: Agent3: charging_fail(5)
+action59: Agent3: charging_succ(5)
+action60: Agent3: dropoff_fail(0)
+action61: Agent3: dropoff_succ(0)
+action62: Agent3: move1_fail(0,4)
+action63: Agent3: move1_fail(2,0)
+action64: Agent3: move1_fail(4,2)
+action65: Agent3: move1_fail(5,2)
+action66: Agent3: move1_fail2(0,4)
+action67: Agent3: move1_fail2(2,0)
+action68: Agent3: move1_fail2(4,2)
+action69: Agent3: move1_fail2(5,2)
+action70: Agent3: move1_succ(0,4)
+action71: Agent3: move1_succ(2,0)
+action72: Agent3: move1_succ(4,2)
+action73: Agent3: move1_succ(5,2)
+action74: Agent3: pickup_fail
+action75: Agent3: pickup_succ
+action76: Resource: ('send:', ['Agent1'], 'assigned(0)')
+action77: Resource: ('send:', ['Agent1'], 'assigned(1)')
+action78: Resource: ('send:', ['Agent1'], 'assigned(3)')
+action79: Resource: ('send:', ['Agent1'], 'assigned(4)')
+action80: Resource: ('send:', ['Agent2'], 'assigned(0)')
+action81: Resource: ('send:', ['Agent2'], 'assigned(2)')
+action82: Resource: ('send:', ['Agent2'], 'assigned(3)')
+action83: Resource: ('send:', ['Agent2'], 'assigned(5)')
+action84: Resource: ('send:', ['Agent3'], 'assigned(0)')
+action85: Resource: ('send:', ['Agent3'], 'assigned(2)')
+action86: Resource: ('send:', ['Agent3'], 'assigned(4)')
+action87: Resource: ('send?', ['Agent1', 'Agent2', 'Agent3'], 'released(_)')
+action88: System Crashed
+The properties are:
+p1: Agent1at(3)
+p2: Agent1battery(1)
+p3: Agent1docked(3)
+p4: Agent1assigned(3)
+p5: Agent1equal(0,0)
+p6: Agent1equal(1,1)
+p7: Agent1equal(2,2)
+p8: Agent1equal(3,3)
+p9: Agent1equal(4,4)
+p10: Agent1equal(5,5)
+p11: Agent1equal(6,6)
+p12: Agent1equal(Agent1,Agent1)
+p13: Agent1equal(Agent2,Agent2)
+p14: Agent1equal(Agent3,Agent3)
+p15: Agent1equal(_,_)
+p16: Agent1equal(charging,charging)
+p17: Agent1safe_location
+p18: Agent1located(charging)
+p19: Agent1safe_battery
+p20: Agent1battery(2)
+p21: Agent1charge_failure
+p22: Agent1fatal
+p23: Agent1assigned(1)
+p24: Agent1at(1)
+p25: Agent1docked(1)
+p26: Agent1released(3)
+p27: Agent1move_failure
+p28: Agent1dock_failure
+p29: Agent1holding
+p30: Agent1pick_failure
+p31: Agent1assigned(0)
+p32: Agent1at(0)
+p33: Agent1docked(0)
+p34: Agent1released(1)
+p35: Agent1dropped(0)
+p36: Agent1delivered(0)
+p37: Agent1drop_failure
+p38: Agent1released(0)
+p39: Agent1assigned(4)
+p40: Agent1at(4)
+p41: Agent1docked(4)
+p42: Agent1released(4)
+p43: Agent2at(4)
+p44: Agent2battery(1)
+p45: Agent2docked(4)
+p46: Agent2assigned(4)
+p47: Agent2equal(0,0)
+p48: Agent2equal(1,1)
+p49: Agent2equal(2,2)
+p50: Agent2equal(3,3)
+p51: Agent2equal(4,4)
+p52: Agent2equal(5,5)
+p53: Agent2equal(6,6)
+p54: Agent2equal(Agent1,Agent1)
+p55: Agent2equal(Agent2,Agent2)
+p56: Agent2equal(Agent3,Agent3)
+p57: Agent2equal(_,_)
+p58: Agent2equal(charging,charging)
+p59: Agent2safe_location
+p60: Agent2located(charging)
+p61: Agent2safe_battery
+p62: Agent2battery(2)
+p63: Agent2charge_failure
+p64: Agent2fatal
+p65: Agent2assigned(2)
+p66: Agent2at(2)
+p67: Agent2docked(2)
+p68: Agent2released(4)
+p69: Agent2move_failure
+p70: Agent2dock_failure
+p71: Agent2holding
+p72: Agent2pick_failure
+p73: Agent2assigned(0)
+p74: Agent2at(0)
+p75: Agent2docked(0)
+p76: Agent2released(2)
+p77: Agent2dropped(0)
+p78: Agent2delivered(0)
+p79: Agent2drop_failure
+p80: Agent2assigned(3)
+p81: Agent2at(3)
+p82: Agent2docked(3)
+p83: Agent2released(0)
+p84: Agent2released(3)
+p85: Agent2assigned(5)
+p86: Agent2at(5)
+p87: Agent2docked(5)
+p88: Agent2released(5)
+p89: Agent3at(5)
+p90: Agent3battery(1)
+p91: Agent3docked(5)
+p92: Agent3assigned(5)
+p93: Agent3equal(0,0)
+p94: Agent3equal(1,1)
+p95: Agent3equal(2,2)
+p96: Agent3equal(3,3)
+p97: Agent3equal(4,4)
+p98: Agent3equal(5,5)
+p99: Agent3equal(6,6)
+p100: Agent3equal(Agent1,Agent1)
+p101: Agent3equal(Agent2,Agent2)
+p102: Agent3equal(Agent3,Agent3)
+p103: Agent3equal(_,_)
+p104: Agent3equal(charging,charging)
+p105: Agent3safe_location
+p106: Agent3located(charging)
+p107: Agent3safe_battery
+p108: Agent3battery(2)
+p109: Agent3charge_failure
+p110: Agent3fatal
+p111: Agent3assigned(2)
+p112: Agent3at(2)
+p113: Agent3docked(2)
+p114: Agent3released(5)
+p115: Agent3move_failure
+p116: Agent3dock_failure
+p117: Agent3holding
+p118: Agent3pick_failure
+p119: Agent3assigned(0)
+p120: Agent3at(0)
+p121: Agent3docked(0)
+p122: Agent3released(2)
+p123: Agent3dropped(0)
+p124: Agent3delivered(0)
+p125: Agent3drop_failure
+p126: Agent3assigned(4)
+p127: Agent3at(4)
+p128: Agent3docked(4)
+p129: Agent3released(0)
+p130: Agent3released(4)
+p131: Resourceidle(0)
+p132: Resourceidle(1)
+p133: Resourceidle(2)
+p134: Resourcereserved(Agent1,3)
+p135: Resourcereserved(Agent2,4)
+p136: Resourcereserved(Agent3,5)
+p137: Resourceequal(0,0)
+p138: Resourceequal(1,1)
+p139: Resourceequal(2,2)
+p140: Resourceequal(3,3)
+p141: Resourceequal(4,4)
+p142: Resourceequal(5,5)
+p143: Resourceequal(6,6)
+p144: Resourceequal(Agent1,Agent1)
+p145: Resourceequal(Agent2,Agent2)
+p146: Resourceequal(Agent3,Agent3)
+p147: Resourceequal(_,_)
+p148: Resourceequal(charging,charging)
+p149: Resourcereserved(Agent1,1)
+p150: Resourcereserved(Agent2,2)
+p151: Resourceidle(3)
+p152: Resourceidle(4)
+p153: Resourcereserved(Agent1,0)
+p154: Resourcereserved(Agent2,0)
+p155: Resourcereserved(Agent3,2)
+p156: Resourcereserved(Agent2,3)
+p157: Resourceidle(5)
+p158: Resourcereserved(Agent1,4)
+p159: Resourcereserved(Agent3,0)
+p160: Resourcereserved(Agent3,4)
+p161: Resourcereserved(Agent2,5)

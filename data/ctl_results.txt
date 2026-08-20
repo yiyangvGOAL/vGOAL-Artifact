@@ -1,0 +1,36 @@
+# model: model-checking/generated/test1.smv (AMR01, 259 semantic states / 352 transitions)
+# commands: nuxmv_commands.cmd (check_ctlspec ; build_boolean_model ; check_invar_ic3)
+
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 18:33:21 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG (((((((((((((((((((p21 | p22) | p27) | p28) | p30) | p37) | p63) | p64) | p69) | p70) | p72) | p79) | p109) | p110) | p115) | p116) | p118) | p125) | FALSE) | ((((((p17 & p19) & TRUE) | p22) & (((p59 & p61) & TRUE) | p64)) & (((p105 & p107) & TRUE) | p110)) & TRUE))  is true
+-- specification AG (((((((((((((((((((!p21 & !p22) & !p27) & !p28) & !p30) & !p37) & !p63) & !p64) & !p69) & !p70) & !p72) & !p79) & !p109) & !p110) & !p115) & !p116) & !p118) & !p125) & TRUE) -> EF (((((((((((((((((((((((((((((((((((state = S10 | state = S11) | state = S12) | state = S13) | state = S14) | state = S15) | state = S16) | state = S32) | state = S33) | state = S34) | state = S35) | state = S36) | state = S37) | state = S38) | state = S39) | state = S41) | state = S42) | state = S43) | state = S52) | state = S76) | state = S77) | state = S91) | state = S92) | state = S93) | state = S94) | state = S95) | state = S96) | state = S98) | state = S129) | state = S130) | state = S131) | state = S132) | state = S134) | state = S135) | state = S256) | FALSE))  is true
+-- no proof or counterexample found with bound 4
+-- no proof or counterexample found with bound 5
+-- invariant (((((((((((((((((((p21 | p22) | p27) | p28) | p30) | p37) | p63) | p64) | p69) | p70) | p72) | p79) | p109) | p110) | p115) | p116) | p118) | p125) | FALSE) | ((((((p17 & p19) & TRUE) | p22) & (((p59 & p61) & TRUE) | p64)) & (((p105 & p107) & TRUE) | p110)) & TRUE))  is true
+
+Wall-clock time for CTL + IC3 model checking: 0.219 s
